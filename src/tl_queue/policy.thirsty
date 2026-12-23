@@ -1,0 +1,27 @@
+module queue_rules: governed
+import "thirst::json" as json
+
+glass permit() { return {"decision":"ALLOW","reason":"scoped"} }
+glass refuse(reason) { return {"decision":"DENY","reason":reason} }
+
+glass decide(req) {
+    thirsty (req.scope != req.requested) { return refuse("scope_mismatch") }
+    thirsty (req.op == "enqueue" and req.role == "submitter") { return permit() }
+    thirsty (req.op == "inspect" and req.role == "viewer") { return permit() }
+    thirsty (req.role != "worker") { return refuse("wrong_role") }
+    thirsty (req.op == "claim") { return permit() }
+    thirsty (req.op != "step") { return refuse("unsupported_operation") }
+    thirsty (not req.submit_grant or not req.worker_grant) { return refuse("report_effect_not_granted") }
+    thirsty (req.job_kind != "report.sum") { return refuse("unsupported_job") }
+    thirsty (req.attempt <= req.fail_first) { return {"decision":"RETRY","reason":"fixture_transient"} }
+    drink mut total = req.total
+    thirsty (length(req.items) > 0) { total = total + req.items[0] }
+    thirsty (length(req.items) > 1) { total = total + req.items[1] }
+    thirsty (length(req.items) > 2) { total = total + req.items[2] }
+    thirsty (length(req.items) > 3) { total = total + req.items[3] }
+    return {"decision":"APPLY","reason":"scoped_report_step","total":total,"count":length(req.items)}
+}
+
+drink mut wire: String
+sip wire
+pour json.stringify(decide(json.parse(wire)))

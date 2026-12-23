@@ -1,0 +1,43 @@
+Run profile: linux-reference-wheel
+Host: Linux x86_64 / Python 3.12.16 / SQLite 3.55.0
+Release wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Source revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+C1 freeze SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+
+Product checks:
+PASS PROD.QUEUE.CLI
+PASS PROD.QUEUE.VALIDATION
+PASS PROD.QUEUE.DENY-EFFECT
+PASS PROD.QUEUE.ORDERING
+PASS PROD.QUEUE.RETRY-DEAD
+PASS PROD.QUEUE.RETRY-RECOVERY
+PASS PROD.QUEUE.CRASH-RESTART
+PASS PROD.QUEUE.CONCURRENT-IDEMPOTENT
+PASS PROD.QUEUE.ATOMIC-ROLLBACK
+PASS PROD.QUEUE.TARL-DENIAL
+10/10 passed
+
+Crash case: terminated a real worker process group with SIGKILL after durable partial progress.
+A separate worker recovered the claim and resumed the checkpoint; one result and one completion record.
+SQLite fixture rejection rolled back the output, checkpoint and completion receipt.
+
+Selected frozen C1 cases:
+PASS TL0925.CLI.VERSION
+PASS TL0925.GOV.STDOUT-ALLOW
+PASS TL0925.GOV.STDOUT-DENY
+PASS TL0925.TARL.DENY-VERDICT
+PASS TL0925.LANG.RESOURCE-LIMIT
+
+Reviewed source and fixture SHA-256:
+dba6ecc4756e552af5c70c2d75e1594e16a35c414c6a28fe00d8f3bc91b580be  fixtures/report.json
+dabcaa3dc75bf4ce5239789a6ec6fda76f2ea15f47c1dc0ebc2b81cd14c94a57  pyproject.toml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/tl_queue/__init__.py
+39b7b664f105d8a7552cb3aa38e19c8c960e8dddc73c93500a3dea36dce08f54  src/tl_queue/cli.py
+d1a9a6697e2ecedd5d1e0a947ee9bdb6bda4c48444e37beebe09d3777ae90a0c  src/tl_queue/engine.py
+75289dd1e96cadbfb746d94b3bd09c3b5bc488c3d0c458d238014bc7e1a42e70  src/tl_queue/policy.tarl
+6219d78573f08fc8f728ce63eca51a86aef01f67987bf849449e335f2b519a1a  src/tl_queue/policy.thirsty
+477af0416574c3ad067b6ac17c3067c8898b2ada1490a60a3eb792a120ce4dc2  src/tl_queue/store.py
+f56776e4033119bb8dcb290615169ca27553c2fc9c1081af9502c355f8b49175  tests/verify.py
+
+Scope: owned Linux SQLite, local test reports, no callbacks or external job effects.
+No Redis/RabbitMQ broker, calendar recurrence or cross-host claims were verified.

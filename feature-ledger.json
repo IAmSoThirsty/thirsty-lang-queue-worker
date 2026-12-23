@@ -1,0 +1,627 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-QUEUEWORKER-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-queue-worker",
+    "owner": "Thirsty",
+    "title": "Durable queue with priorities",
+    "contract": "Real SQLite claims highest-priority eligible job; lower priority and delayed or dependent work cannot displace it.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "d4b950d1286eac4b24bb581e84452d939f4c3cfd",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.QUEUE.ORDERING",
+        "expected": "Priority, scheduled readiness, and dependency gating determine real execution order.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-QUEUEWORKER-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-queue-worker",
+    "owner": "Thirsty",
+    "title": "Bounded exponential retry",
+    "contract": "Retry and exhausted-job transitions persist; synthetic native transient faults and expired leases have bounded attempts.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "d4b950d1286eac4b24bb581e84452d939f4c3cfd",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.QUEUE.RETRY-DEAD",
+        "expected": "Retries wait exact increasing intervals and exhausted job is quarantined.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.QUEUE.RETRY-RECOVERY",
+        "expected": "A transient first attempt can recover and produce one result.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-QUEUEWORKER-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-queue-worker",
+    "owner": "Thirsty",
+    "title": "One-shot scheduling and delay",
+    "contract": "A relative delay on enqueue becomes a stored deadline; work is available at its exact due boundary.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "d4b950d1286eac4b24bb581e84452d939f4c3cfd",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.QUEUE.ORDERING",
+        "expected": "A high-priority delayed job is invisible to a worker before its due instant.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-QUEUEWORKER-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-queue-worker",
+    "owner": "Thirsty",
+    "title": "Job dependencies",
+    "contract": "Jobs can only depend on existing same-queue jobs and wait until all succeed; terminal dependency failure quarantines dependents.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "d4b950d1286eac4b24bb581e84452d939f4c3cfd",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.QUEUE.ORDERING",
+        "expected": "A higher-priority child waits until its prerequisite completes.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.QUEUE.RETRY-RECOVERY",
+        "expected": "Denied parent quarantines its dependent without executing it.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-QUEUEWORKER-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-queue-worker",
+    "owner": "Thirsty",
+    "title": "Local worker pools and duplicate-safe results",
+    "contract": "Bounded SQLite worker lanes acquire exclusive leases and commit one result despite concurrent workers, restarts or duplicate submissions.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "d4b950d1286eac4b24bb581e84452d939f4c3cfd",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.QUEUE.CONCURRENT-IDEMPOTENT",
+        "expected": "Two workers contend, at most one commits, repeated same request maps to existing job and conflicting input is rejected.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.QUEUE.CRASH-RESTART",
+        "expected": "A real killed process leaves a checkpoint and a subsequent authorized worker resumes it, with a stale lease unable to commit.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-QUEUEWORKER-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-queue-worker",
+    "owner": "Thirsty",
+    "title": "Durable job progress",
+    "contract": "Native subtotal transform is checkpointed in the database at up to four items per step; progress is observable through the CLI.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "d4b950d1286eac4b24bb581e84452d939f4c3cfd",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.QUEUE.CLI",
+        "expected": "Fixture emits durable progress and result with expected report sum and HAP-1 receipts.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.QUEUE.CRASH-RESTART",
+        "expected": "Checkpoint and next attempt survive actual process loss.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-QUEUEWORKER-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-queue-worker",
+    "owner": "Thirsty",
+    "title": "Dead-letter and denial inspection",
+    "contract": "Exhausted retries, denied effects and failed dependencies are quarantined and inspectable.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "d4b950d1286eac4b24bb581e84452d939f4c3cfd",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.QUEUE.RETRY-DEAD",
+        "expected": "Max-attempt job is dead without an output record.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.QUEUE.DENY-EFFECT",
+        "expected": "Both missing grants deny output.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.QUEUE.RETRY-RECOVERY",
+        "expected": "Dependent failure is recorded without running the dependent.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-QUEUEWORKER-0008",
+    "repository": "IAmSoThirsty/thirsty-lang-queue-worker",
+    "owner": "Thirsty",
+    "title": "Native report authority and transactional effect",
+    "contract": "Native authorization precedes host effects; scope, role, shape and report grants are enforced, and final result/progress/audit commit atomically.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "d4b950d1286eac4b24bb581e84452d939f4c3cfd",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.QUEUE.VALIDATION",
+        "expected": "Malformed or unauthorized submission changes no filesystem state.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.QUEUE.TARL-DENIAL",
+        "expected": "Real denied guest output prevents job insertion.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.QUEUE.DENY-EFFECT",
+        "expected": "Either missing grant prevents a stored result.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.QUEUE.ATOMIC-ROLLBACK",
+        "expected": "Induced SQLite result-write failure rolls back result, checkpoint and completion event.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-QUEUEWORKER-0009",
+    "repository": "IAmSoThirsty/thirsty-lang-queue-worker",
+    "owner": "Thirsty",
+    "title": "Redis queue backend",
+    "contract": "Unimplemented, pending direct queue, claim ownership and dead-letter conformance on a real local Redis service.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "d4b950d1286eac4b24bb581e84452d939f4c3cfd",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.QUEUE.REDIS-GATE",
+        "expected": "No Redis broker behavior claimed; independent backend evidence required.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "named-real-integration",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-QUEUEWORKER-0010",
+    "repository": "IAmSoThirsty/thirsty-lang-queue-worker",
+    "owner": "Thirsty",
+    "title": "RabbitMQ queue backend",
+    "contract": "Unimplemented, pending direct RabbitMQ scheduling, acknowledgement and recovery conformance.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "d4b950d1286eac4b24bb581e84452d939f4c3cfd",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.QUEUE.RABBITMQ-GATE",
+        "expected": "No RabbitMQ broker behavior claimed; independent backend evidence required.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "named-real-integration",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-QUEUEWORKER-0011",
+    "repository": "IAmSoThirsty/thirsty-lang-queue-worker",
+    "owner": "Thirsty",
+    "title": "Recurring calendar/cron jobs",
+    "contract": "Unimplemented, pending persistent scheduling and restart semantics for calendar recurrence; one-shot delayed jobs are verified separately.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "d4b950d1286eac4b24bb581e84452d939f4c3cfd",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.QUEUE.CRON-GATE",
+        "expected": "No cron or recurring behavior claimed.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "named-real-integration",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-QUEUEWORKER-0012",
+    "repository": "IAmSoThirsty/thirsty-lang-queue-worker",
+    "owner": "Thirsty",
+    "title": "Cross-host distributed worker claims",
+    "contract": "Unimplemented on a real distributed broker; local multi-process/lane concurrency is verified separately.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "d4b950d1286eac4b24bb581e84452d939f4c3cfd",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.QUEUE.DISTRIBUTED-GATE",
+        "expected": "No network-broker or cross-host exactly-once claim.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "named-real-integration",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]

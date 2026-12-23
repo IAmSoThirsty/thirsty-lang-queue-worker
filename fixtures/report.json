@@ -1,0 +1,1 @@
+{"schema":"TL-QUEUE-JOB-1","queue":"reports","kind":"report.sum","idempotency_key":"sample-report","items":[3,5,8,13,21],"priority":5,"delay_ms":0,"max_attempts":3,"backoff_ms":500,"fail_first":0,"depends_on":[]}

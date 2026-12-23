@@ -1,0 +1,4 @@
+when action == "import" and target == "thirst::json" => ALLOW
+when action == "read" and target == "stdin" => ALLOW
+when action == "write" and target == "stdout" => ALLOW
+when true => DENY

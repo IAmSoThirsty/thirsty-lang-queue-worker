@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tl-queue-worker"
+version = "0.1.0"
+description = "A durable local queue governed by Thirsty-Lang 0.9.25"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["thirsty-lang==0.9.25"]
+
+[project.optional-dependencies]
+test = ["jsonschema==4.26.0"]
+
+[project.scripts]
+tl-queue = "tl_queue.cli:main"
+
+[tool.setuptools.package-data]
+tl_queue = ["*.thirsty", "*.tarl"]
